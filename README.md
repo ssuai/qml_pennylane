@@ -95,7 +95,7 @@ PennyLane의 순서는 교재와 같습니다. 와이어 0이 맨 왼쪽 비트(
   | 테스트 정확도 | 1.000 | 0.967 |
 
   CUDA-Q 판의 순서로 넣어도 최적화(COBYLA)가 작은 반올림 차이로 다른 길을 가서(손실 0.378) 같은 숫자가 나오지 않으므로, 교재 순서를 택했습니다. 본문에는 이 숫자를 인용한 곳이 없습니다.
-- **예제 3.12 그림 4 — 전역 위상 기준:** CUDA-Q 판은 "가장 큰 진폭"을 위상 기준으로 삼는데, 이 상태는 네 진폭의 크기가 모두 같아서 어느 것이 기준이 될지가 반올림 오차로 정해집니다. 이 판은 기준을 진폭의 합(`ref = psi.sum()`)으로 바꿔 원래 그림과 설명이 그대로 나오게 했습니다. CUDA-Q 판은 아직 고치지 않았습니다(지금은 우연히 맞게 나옴).
+- **예제 3.12 그림 4 — 전역 위상 기준:** 처음에는 "가장 큰 진폭"을 위상 기준으로 삼았는데, 이 상태는 네 진폭의 크기가 모두 같아서 어느 것이 기준이 될지가 반올림 오차로 정해졌습니다. 두 판 모두 기준을 진폭의 합(`ref = psi.sum()`)으로 바꿔, 설명대로의 그림이 항상 나오게 했습니다.
 - **예제 2.4 회로 그림:** 판의 비트를 여러 판에 한꺼번에 계산(parameter broadcasting)하려고 `qml.X` 대신 `qml.RX(π·bit)`로 넣어서, 회로 그림에 `RX(3.142)`가 보입니다. 전역 위상만 다르고 확률은 같습니다.
 - **측정 결과 표시:** 예제 2.3, 3.4, 3.8, 3.11, 5.1은 레지스터가 크거나 나오지 않는 결과가 많아 `qml.counts()`가 실제로 나온 비트열만 보여 줍니다(나머지 예제는 `all_outcomes=True`로 0회인 결과도 보여 줌).
 - **샘플링 값:** 난수가 달라 CUDA-Q 판과 조금씩 다릅니다(예: 예제 7.3에서 증폭 후 추정한 p(G=1|e)가 0.786, CUDA-Q 판은 0.812). 모두 통계 오차 안이고 `assert`도 통과합니다.
@@ -218,7 +218,7 @@ The setup cell's `device(n_wires)` makes a simulator with the wires fixed to `0 
   | Test accuracy | 1.000 | 0.967 |
 
   Using the CUDA-Q order does not give the same numbers either (the COBYLA optimiser takes another path after tiny rounding differences; loss 0.378), so this edition keeps the book's order. The text does not quote these numbers.
-- **Example 3.12, Fig. 4: global-phase reference.** The CUDA-Q edition takes the largest amplitude as the phase reference, but all four amplitudes of this state have the same magnitude, so rounding errors decide which one is used. This edition uses the sum of the amplitudes (`ref = psi.sum()`), which reproduces the original figure and text. The CUDA-Q edition is not fixed yet (it currently comes out right by chance).
+- **Example 3.12, Fig. 4: global-phase reference.** The figure first took the largest amplitude as the phase reference, but all four amplitudes of this state have the same magnitude, so rounding errors decided which one was used. Both editions now use the sum of the amplitudes (`ref = psi.sum()`), so the figure always matches the text.
 - **Example 2.4 circuit drawing:** to evaluate many boards at once (parameter broadcasting), the board bits are applied as `qml.RX(π·bit)` instead of `qml.X`, so the drawing shows `RX(3.142)`. This differs only by a global phase; the probabilities are the same.
 - **Displayed counts:** Examples 2.3, 3.4, 3.8, 3.11 and 5.1 have large registers or many outcomes that never occur, so `qml.counts()` lists only the bit strings that were observed (the others use `all_outcomes=True` and also list outcomes with zero counts).
 - **Sampled values** differ slightly from the CUDA-Q edition because the random numbers differ (e.g. the amplified estimate of p(G=1|e) in Example 7.3 is 0.786 here and 0.812 in the CUDA-Q edition). All stay within shot noise and every `assert` holds.
