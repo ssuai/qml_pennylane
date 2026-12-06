@@ -1,0 +1,6 @@
+# Notebooks
+pennylane
+numpy
+scipy
+matplotlib
+scikit-learn
